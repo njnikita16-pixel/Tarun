@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Secret Number</title>
+    <style>
+        body { background: #f8bbd0; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; color: #880e4f; }
+        .quiz-box { background: white; padding: 30px; border-radius: 15px; text-align: center; }
+        input { padding: 10px; width: 60px; font-size: 1.2rem; border: 2px solid #f06292; border-radius: 5px; text-align: center; }
+        button { padding: 10px 20px; background: #f06292; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        #message { margin-top: 15px; color: #d81b60; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="quiz-box">
+        <h2>Enter a number:</h2>
+        <p><i>Hint: How many months has it been?</i></p>
+        <input type="number" id="userInput" placeholder="?">
+        <br>
+        <button onclick="checkAnswer()">Unlock</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const val = document.getElementById('userInput').value;
+            const msg = document.getElementById('message');
+            
+            // Checking if the digits sum to 6 or the number itself is 6
+            let sum = 0;
+            let tempVal = val;
+            while (tempVal > 0) {
+                sum += tempVal % 10;
+                tempVal = Math.floor(tempVal / 10);
+            }
+
+            if (sum === 6 || val === "6") {
+                window.location.href = "page5.html";
+            } else {
+                msg.innerText = "That's not quite right. Try again!";
+            }
+        }
+    </script>
+</body>
+</html>
